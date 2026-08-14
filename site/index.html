@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>King of the Hill — Autonomous Strategy Auto-Battler</title>
+<meta name="description" content="King of the Hill is a 4-player autonomous strategy auto-battler. Build your army, claim the hill, and outlast your rivals. Free for Windows, Linux and Android.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- EDIT THIS BLOCK ON EACH RELEASE: version, githubOwner, githubRepo, updates -->
+<script>
+window.KOTH = {
+  version: "0.1.0",
+  githubOwner: "mreug1n3-coder",
+  githubRepo: "king-of-the-hill",
+  updates: [
+    {
+      version: "0.1.0",
+      date: "2026-08-14",
+      title: "First public build",
+      notes: [
+        "Online multiplayer for up to 4 players",
+        "Planning, build and battle phases",
+        "5 unit classes with a counter system",
+        "Talent upgrades and mass production",
+        "Available for Windows, Linux and Android",
+      ],
+    },
+  ],
+};
+</script>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">King of the Hill</a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#screenshots">Screenshots</a>
+      <a href="#downloads">Download</a>
+      <a href="#updates">Updates</a>
+    </div>
+  </div>
+</nav>
+
+<header id="top" class="hero">
+  <div class="hero-inner">
+    <h1>King of the Hill</h1>
+    <p class="tagline">Build a tiny army. Send it to the hill. Outsmart three rivals.</p>
+    <p class="subline">An autonomous multiplayer strategy auto-battler — plan, build and let your army fight for control of the hill.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#downloads">Download now</a>
+      <a class="btn btn-ghost" href="#about">How it works</a>
+    </div>
+  </div>
+</header>
+
+<section id="screenshots" class="section">
+  <div class="container">
+    <h2>Screenshots</h2>
+    <div class="gallery">
+      <figure><img src="assets/screenshots/99_planning_new.png" alt="Planning phase"><figcaption>Planning phase</figcaption></figure>
+      <figure><img src="assets/screenshots/02_battle_start.png" alt="Battle start"><figcaption>Battle start</figcaption></figure>
+      <figure><img src="assets/screenshots/03_battle_evolving.png" alt="Armies clash"><figcaption>Armies clash</figcaption></figure>
+      <figure><img src="assets/screenshots/99_battle_evolved.png" alt="Evolving battlefield"><figcaption>Evolving battlefield</figcaption></figure>
+      <figure><img src="assets/screenshots/99_battle_combo_58.png" alt="Combat combos"><figcaption>Combat combos</figcaption></figure>
+      <figure><img src="assets/screenshots/05_game_over.png" alt="Victory"><figcaption>Victory</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="section alt">
+  <div class="container">
+    <h2>About the game</h2>
+    <p class="lead">
+      King of the Hill is a 4-player autonomous strategy game. Every player commands a single base,
+      trains a small army and watches it march up the hill — automatically. Your job is the thinking:
+      what to train, when to upgrade and how to counter your opponents.
+    </p>
+
+    <div class="how">
+      <div class="how-item">
+        <h3>Plan</h3>
+        <p>Each round starts with a short planning phase. Read the battlefield and decide your next move before everyone commits.</p>
+      </div>
+      <div class="how-item">
+        <h3>Build</h3>
+        <p>Spend gold to train units, buy talents from your upgrade tree and queue up mass production to flood the hill.</p>
+      </div>
+      <div class="how-item">
+        <h3>Battle</h3>
+        <p>Your army fights on its own — no micro-management. Units counter each other, so smart composition beats raw numbers.</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Unit counter system</h3>
+        <ul class="ticks">
+          <li>Tank beats Assassin</li>
+          <li>Assassin beats Mage</li>
+          <li>Mage beats Archer</li>
+          <li>Archer beats Tank</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Win conditions</h3>
+        <ul class="ticks">
+          <li>Hold 30 units on the hill for 30 seconds</li>
+          <li>Or control the hill when the match timer runs out</li>
+          <li>Gold income per round, per hit and per kill</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="downloads" class="section">
+  <div class="container">
+    <h2>Download</h2>
+    <p class="lead">Free. Pick your platform. Version <span class="badge" id="ver-badge">0.1.0</span></p>
+    <div class="dl-grid">
+      <div class="dl-card">
+        <div class="platform">Android</div>
+        <p>APK installer for Android phones and tablets.</p>
+        <a class="btn btn-primary" id="dl-android" href="#">Download APK</a>
+      </div>
+      <div class="dl-card">
+        <div class="platform">Windows</div>
+        <p>Windows desktop build. Extract and run.</p>
+        <a class="btn btn-primary" id="dl-windows" href="#">Download for Windows</a>
+      </div>
+      <div class="dl-card">
+        <div class="platform">Linux</div>
+        <p>Linux desktop build. Extract and run.</p>
+        <a class="btn btn-primary" id="dl-linux" href="#">Download for Linux</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="updates" class="section alt">
+  <div class="container">
+    <h2>Updates</h2>
+    <div id="updates-list"></div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <p>King of the Hill — an autonomous strategy auto-battler.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var cfg = window.KOTH;
+
+  document.getElementById("ver-badge").textContent = cfg.version;
+
+  function link(id, file) {
+    document.getElementById(id).href =
+      "https://github.com/" + cfg.githubOwner + "/" + cfg.githubRepo +
+      "/releases/download/v" + cfg.version + "/" + file;
+  }
+  link("dl-android", "KingOfTheHill-" + cfg.version + "-android.apk");
+  link("dl-windows", "KingOfTheHill-" + cfg.version + "-windows.zip");
+  link("dl-linux", "KingOfTheHill-" + cfg.version + "-linux.zip");
+
+  var list = document.getElementById("updates-list");
+  cfg.updates.forEach(function (u) {
+    var item = document.createElement("article");
+    item.className = "update";
+    var head = document.createElement("div");
+    head.className = "update-head";
+    var title = document.createElement("h3");
+    title.textContent = "v" + u.version + " — " + u.title;
+    var date = document.createElement("span");
+    date.className = "update-date";
+    date.textContent = u.date;
+    head.appendChild(title);
+    head.appendChild(date);
+    item.appendChild(head);
+    var ul = document.createElement("ul");
+    u.notes.forEach(function (n) {
+      var li = document.createElement("li");
+      li.textContent = n;
+      ul.appendChild(li);
+    });
+    item.appendChild(ul);
+    list.appendChild(item);
+  });
+})();
+</script>
+
+</body>
+</html>
